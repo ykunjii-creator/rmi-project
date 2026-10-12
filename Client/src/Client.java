@@ -148,7 +148,8 @@ public class Client {
 			}
 			
 		} catch (RemoteException e) {
-			e.printStackTrace();
+			e.printStackTrace(); // 이것때문에 안 예쁘게 뜨는거.
+			// NullDataException 처럼 해서 getMessage 어쩌고..
 		}
 	}
 	
