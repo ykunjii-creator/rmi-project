@@ -1,7 +1,8 @@
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -9,15 +10,13 @@ public class StudentList {
 	protected ArrayList<Student> vStudent;
 	
 	public StudentList(String sStudentFileName) throws FileNotFoundException, IOException {
-		BufferedReader objStudentFile = new BufferedReader(new FileReader(sStudentFileName));
-		this.vStudent = new ArrayList<Student>();
-		while (objStudentFile.ready()) {
-			String stuInfo = objStudentFile.readLine();
-			if (!stuInfo.equals("")) {
-				this.vStudent.add(new Student(stuInfo));
-			}
-		}
-		objStudentFile.close();
+        this.vStudent = new ArrayList<>();
+        try (BufferedReader reader = Files.newBufferedReader(Paths.get(sStudentFileName))) {
+            String row;
+            while ((row = reader.readLine()) != null) {
+                if (!row.trim().isEmpty()) this.vStudent.add(new Student(row));
+            }
+        }
 	}
 
 	public ArrayList<Student> getAllStudentRecords() {

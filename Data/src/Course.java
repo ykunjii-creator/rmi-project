@@ -67,4 +67,9 @@ public class Course implements Serializable{
         }
         return stringReturn;
     }
+    public String toRecord() {
+        String schedule = courseNum + " " + professor + " " + courseName
+                + " " + day + " " + startTime + " " + endTime;
+        return preCoursesList.isEmpty() ? schedule : schedule + " " + String.join(" ", preCoursesList);
+    }
 }

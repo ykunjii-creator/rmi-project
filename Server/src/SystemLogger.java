@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 
 public class SystemLogger {
 	
-	public static void log(String userId, String commandType) {
+	public static synchronized void log(String userId, String commandType) {
 
 	    String timestamp = LocalDateTime.now()
 	            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
